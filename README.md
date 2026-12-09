@@ -16,3 +16,9 @@ This repository contains a collection of AWS SSM automation documents to help au
    ```
    aws ssm create-document --name "DocumentName" --document-type "Automation" --content file://DocumentName.yaml
    ```
+
+
+### MGN pre/post migration validation (Windows)
+An SSM Automation runbook that answers the cutover question every migration wave has to answer: **is the migrated server the same as the source server?**
+
+It takes a snapshot of a Windows server before migration (PRE), takes another after cutover on the migrated EC2 instance (POST), compares the two, and returns a **PASS** or **DRIFT** verdict with the reasons.
